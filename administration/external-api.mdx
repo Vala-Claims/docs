@@ -1,6 +1,6 @@
 ---
 title: "External API"
-description: "Read clients and claims with an API key, including records a partner has shared."
+description: "Read clients and claims with an API key, and connect an AI assistant to Vala."
 icon: "key"
 ---
 
@@ -16,7 +16,7 @@ Client list (`GET /external/v1/clients`), client get (`GET /external/v1/clients/
 
 Assigned-only roles still see only their caseload, including the lead on a received share. A revoked share disappears on the next request. An organization that was never granted the client gets the same not-found result. Grants that can see the client but not claims do not receive claim records. Missing, revoked, and out-of-scope claims return not found.
 
-Claim list and get are read-only and use the `clients:read` scope. Creating or updating clients, documents, tasks, and reminders stays on the caller's own organization. Shared records are read-only on this API. Claim edits stay on staff APIs. Contacts are not on the External API.
+The claim list and get routes are read-only and use the `clients:read` scope. Creating or updating clients, documents, tasks, and reminders stays on the caller's own organization. The `scope` parameter is for reading shared records; these REST routes do not edit them. They also do not edit claims. A connected assistant can change claims and other records through [action tools](#connect-an-ai-assistant) when you grant the matching scopes. Contacts are not on the External API.
 
 The same `scope` values are parameters on the MCP tools `list_clients`, `get_client`, `list_claims`, and `get_claim`.
 
@@ -37,26 +37,84 @@ Use the External API when a CRM, form, or assistant needs to sync clients or rea
 3. Read one record with `GET /external/v1/clients/:email` or `GET /external/v1/claims/:id`, using the same `scope` values.
 4. For an AI assistant, connect hosted MCP and use `list_clients`, `get_client`, `list_claims`, and `get_claim`. Pass the same `scope` parameter. Claim tools use `clients:read`.
 
-Writes ignore `scope` and stay on your own organization. Do not use this API to edit a claim or to read contacts.
+Writes ignore `scope`. The client and claim routes above do not edit claims or read contacts.
 
 The in-app Integration Guide (Organization settings, Integrations, View Integration Guide) uses the same routes and scope values.
+
+## Connect an AI assistant
+
+A compatible assistant can use the hosted MCP server at `https://mcp.valaclaims.com` to work with Vala as you.
+
+1. Add `https://mcp.valaclaims.com` as an MCP server in your assistant.
+2. Sign in to Vala when your browser opens. Check the redirect address and the requested scopes, then approve or deny the connection.
+3. Ask the assistant to use Vala. The action tools it can use depend on the granted scopes, your role, your edition and modules, and your access to each record.
+
+To use an API key instead, create one under Organization settings, then Integrations, then API Keys. Connected assistants also appear under **Integrations**, where you can revoke them.
+
+### Choose scopes
+
+Action scopes are opt-in. They are never added to a key or connection by default.
+
+| Scopes | Used for |
+| --- | --- |
+| **Claims**, **Conditions** | Claim and condition work |
+| **Forms** | Form drafts, signature preparation, and filing records |
+| **Notes**, **Calendar** | Notes and appointments |
+| **Financial Assistance** | Assistance records |
+| **Action Proposals** | Drafts that a person must approve |
+| **Clients**, **Documents**, **Tasks**, **Workflows** | Work in those areas. Rollups use Read Clients, and message drafts use Clients with Write Action Proposals. |
+
+Each scope has a read or write level. Booking, rescheduling, and cancelling need both **Write Calendar** and **Write Action Proposals**. Looking across Clients for evidence needs Read Claims, Read Documents, and Read Clients. To add scopes to an existing setup, create a new key or reconnect the assistant and approve the new scopes.
+
+### Know what runs and what waits
+
+<Warning>
+  An action that shows **Confirm** in Ask Vala can run immediately from a connected assistant. For example, creating a claim or saving conditions runs directly when the matching write scope is granted. Your assistant's own confirmation prompts are not a Vala approval.
+</Warning>
+
+These actions from an outside assistant create a draft for approval and need **Write Action Proposals**:
+
+- Sending a portal message, email, or SMS
+- Sending a portal invitation or questionnaire, and relationship or cemetery pre-registration changes
+- Changing a Client's SSN, VA file number, or VA representation, or creating a Client with an SSN or VA file number
+- Recording claim outcomes, awards, fees, or time
+- Preparing signature requests and recording a filing made elsewhere
+- Processing stored documents, moving files to another Client, or changing Client Portal visibility
+- Publishing a note to the Client Portal
+- Booking with a Client, sending external invitations, adding conferencing, rescheduling, or cancelling appointments
+- Activating a workflow through the workflow action tool
+
+The separate `set_workflow_status` tool can set a workflow live without an approval link when the connection has **Write Workflows** and the assistant sends an explicit activation confirmation.
+
+Preparing a QuickSubmit handoff and the chat task form that asks for missing values are available only inside Vala.
+
+### Approve a draft
+
+1. Open the approval link your assistant returns. Sign in as the user the connection acts as.
+2. On the review page, check the action and its changes.
+3. Select **Approve** or **Cancel request**.
+
+Only that user can approve. A draft expires after 24 hours; ask your assistant to create it again.
 
 ## Best practices
 
 - Leave `scope` at `own` unless the integration is supposed to see shared work.
 - Check the API key or OAuth connection if you get `401 Unauthorized`. For `403 Forbidden`, check that the credential has `clients:read` and that the acting user has access to the organization.
 - Treat `404 Not Found` on a claim get as missing, revoked, or out of scope. A claim list omits those records. Do not retry a missing claim as a write.
-- Keep claim changes in the staff app. This API only lists and reads claims.
+- Grant only the write scopes an assistant needs. Review drafts before you approve them.
 
 ## Common mistakes
 
 - Expecting `own` to include clients or claims a partner shared with you
 - Reading claims from a grant that can see the client but not claims
-- Trying to create, update, or delete a claim, or to read contacts, on the External API
+- Trying to edit a claim through the claim read routes, or to read contacts
+- Assuming every assistant change waits for approval
+- Expecting an existing connection to gain new scopes on its own
 
 ## Related pages
 
 <CardGroup cols={2}>
   <Card title="Organization Settings" icon="sliders" href="/administration/organization-settings">Review organization configuration.</Card>
   <Card title="Claims" icon="folder" href="/core-workflows/claims">Work claims in the staff app.</Card>
+  <Card title="Ask Vala" icon="messages" href="/ai/chat-with-vala">Use actions inside Vala.</Card>
 </CardGroup>

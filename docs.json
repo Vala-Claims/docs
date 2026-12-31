@@ -48,6 +48,10 @@
         ]
       },
       {
+        "group": "Plans & Usage",
+        "pages": ["plans-and-usage/why-vala"]
+      },
+      {
         "group": "Ask Vala",
         "pages": [
           "ai/chat-with-vala",

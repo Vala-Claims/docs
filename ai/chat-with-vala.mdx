@@ -1,56 +1,134 @@
 ---
 title: "Ask Vala"
-description: "Ask focused questions across available records and verify answers against sources."
+description: "Ask questions, find records, and complete everyday claim-preparation work from one conversation."
 icon: "messages"
 ---
 
 ## Overview
 
-Ask Vala is a research aid for asking questions across a Client's available records.
+Ask Vala is Vala's AI assistant for staff. In one conversation you can ask about your work and records, review cited sources, and ask Vala to do things such as create a task, prepare a form, draft a message, or book an appointment.
+
+Vala shows its work on cards inside the conversation. Sending, signing, filing, and activating a workflow always wait for a person.
+
+Ask Vala supports claim preparation. It does not give legal advice or replace professional review.
 
 ## When to use
 
-Use it to investigate a focused question, locate relevant record context, or follow up on a reviewed finding.
+Use Ask Vala when you want to:
+
+- Find out what needs your attention, such as "What's coming up this week?"
+- Ask a focused question about a Client's records
+- Find a Client, task, note, document, or claim
+- Make an everyday change without moving between pages
+- Get a quick operational rollup as a list or CSV
+- Learn how to do something in Vala, such as "How do I upload a C-file?"
 
 ## Prerequisites
 
-- The correct Client record
-- The relevant records available in Vala
-- A specific question or review goal
+- A staff account in the correct organization
 - AI enabled for your organization
+- A role that allows the work you ask for
+- Access to the Client, claim, or record involved
+
+What you can do depends on your edition, role, enabled modules, plan features, and, for shared Clients, what the partner organization shares with you. Read-only members, and anyone using a view-as session, can ask questions but cannot make changes. Your organization may also have a weekly AI usage limit.
 
 ## Step-by-step
 
 <Steps>
-  <Step title="Ask a focused question">Include the condition, time period, event, or document type you are investigating.</Step>
-  <Step title="Review the cited sources">Open the underlying pages and read the surrounding context.</Step>
-  <Step title="Refine the question">Ask a follow-up when the record is incomplete, ambiguous, or inconsistent.</Step>
-  <Step title="Use only verified findings">Confirm important information independently before carrying it into other work.</Step>
+  <Step title="Open Ask Vala">Open <strong>AI</strong> in the navigation. If your organization does not have the **AI** workspace, open <strong>Ask Vala</strong>. You can also open it from a Client or claim.</Step>
+  <Step title="Choose the context">Where the context selector is available, choose <strong>Client</strong> and select the Client, or choose <strong>General</strong>.</Step>
+  <Step title="Say what you need">Name the Client, claim, date, amount, or document. Ask for one outcome at a time.</Step>
+  <Step title="Complete the card">If Vala asks for missing details or shows several matches, fill in the card or choose the right record.</Step>
+  <Step title="Review before you confirm">Check the Client, the before and after values, and any recipients. Then confirm, edit, or cancel.</Step>
+  <Step title="Check the receipt">Open the linked record to verify the result. A change is complete only when a card or receipt shows that it happened.</Step>
 </Steps>
+
+## General and Client chat
+
+| Context | Use it for | How it behaves |
+| --- | --- | --- |
+| <strong>Client</strong> | Questions and work about one person | Vala works with the selected Client. To act on someone else, change the Client. |
+| <strong>General</strong> | Your day, organization-wide lists and rollups, finding people, and workflows | Name the Client when your request is about one. If several people match, choose one on the card. |
+
+- Changing the context starts a new conversation.
+- **Send** stays unavailable in the **Client** context until you select a Client.
+- **General** conversations are private to you. **Client** conversations are shared according to access to that Client.
+- Ask for workflow drafts and activation in **General**.
+
+## Inline cards
+
+| Card | What you do |
+| --- | --- |
+| Input form | Fill in missing details, or upload a requested file. |
+| Record choices | Choose the right Client or record. |
+| Preview | Review the proposed change, then <strong>Confirm</strong>, <strong>Edit</strong>, or <strong>Cancel</strong>. |
+| Receipt | See what happened, open the record, and use <strong>Undo</strong> when offered. |
+| Form draft | See what is missing, use <strong>Review &amp; Edit PDF</strong>, or <strong>Undo Draft</strong>. |
+| Message draft | Check the audience and recipients, edit the text, then <strong>Send</strong> or <strong>Cancel</strong>. |
+| List | Open records, complete eligible tasks, or <strong>Download CSV</strong> on rollups. |
+| Signature or QuickSubmit packet | Review the documents, then start signing or the QuickSubmit handoff. |
+| Calendar times | Pick a time and duration, then <strong>Book Appointment</strong>. |
+
+Cards stay with the conversation when you reload or return to it.
+
+## Confirm and Undo
+
+**Confirm.** When a card shows <strong>Confirm</strong>, nothing changes until you select it. If the record changed after the preview, or the preview expired or was replaced, ask again for a new one.
+
+**Undo.** Some low-risk changes happen right away, such as saving a note or updating your own task. Their receipts show <strong>Undo</strong> where the change can be reversed. Undo is available for a limited time and can be refused if someone has since edited the record. Claim changes and Financial Assistance expenses have no Undo.
+
+<Warning>
+  Sending a message, signing, filing with VA, and activating a workflow are not reversed by Undo. Review them before you continue.
+</Warning>
+
+## What you can ask for
+
+| Area | Examples | Guide |
+| --- | --- | --- |
+| Your day | "What's coming up this week?" | [Tasks](/core-workflows/tasks) |
+| Clients and intake | Create or update a Client, add a relative, send a portal invitation or questionnaire | [Client records](/veteran-records/client-details) |
+| Claims and conditions | Create a claim, move its stage, compare ratings, estimate backpay | [Claims](/core-workflows/claims), [Conditions](/core-workflows/conditions) |
+| Documents and reports | Find, rename, or share files, process stored files, run a report | [Documents](/core-workflows/documents), [Reports](/core-workflows/reports) |
+| Forms and filing | Prepare a form, request signatures, prepare a QuickSubmit handoff | [Forms & vSign](/core-workflows/forms-and-vsign), [QuickSubmit](/core-workflows/quicksubmit) |
+| Follow-up | Tasks, notes, appointments, portal messages, email, SMS | [Notes](/core-workflows/notes), [Calendar](/calendar/overview), [Messages](/core-workflows/messages) |
+| Operations | Claim rollups, Financial Assistance, workflows | [Team Metrics](/administration/team-metrics), [Financials](/claims/financials), [Workflows](/core-workflows/automations) |
+
+### Look across Clients
+
+With claim development access in the Full edition, you can ask questions such as "How many Clients have PTSD recorded?" or "Which similar Clients had prior claims?"
+
+Vala searches only Clients in your organization that you can open. It does not include partner-shared or child organization Clients. Documents that have not been processed are not fully covered. An inferred claim strategy is not VA's reasoning, so open the source decision before you rely on it.
 
 ## Sources and citations
 
-Review cited sources in their original context. A cited source helps you investigate an answer, but it does not replace your own review or professional judgment.
+When an answer cites records, open the underlying pages and read the surrounding context. A citation helps you investigate. It does not replace your review.
 
 ## Best practices
 
-- Ask one clear question at a time.
-- Include useful context in the prompt.
-- Verify material facts and conclusions against source records.
+- Name the Client and the record when more than one could match.
+- Read the whole preview, including recipients and linked automations.
+- Verify names, dates, ratings, amounts, and form values against source records.
+- Treat answers, drafts, reports, and estimates as working material.
+- Start a new conversation when you change to an unrelated subject.
 
 ## Common mistakes
 
 <Warning>
-  AI can miss information or interpret a record incorrectly. Do not rely on a response without reviewing the source.
+  Ask Vala can miss information or misread a record. Do not rely on an answer or a draft without reviewing the source.
 </Warning>
 
-- Asking broad questions without context
-- Reading only the answer and not the citations
+- Expecting a preview to save before you confirm it
+- Treating a signature request or QuickSubmit handoff as a completed signature or filing
+- Assuming every role or edition offers every action
 - Treating generated language as legal or professional advice
+
+If Vala does not offer an action, check the context, the selected Client, and your role. Ask an owner or administrator about modules and permissions. To report a problem, use **Help (?) → Send feedback**.
 
 ## Related pages
 
 <CardGroup cols={2}>
+  <Card title="Choosing an AI model" icon="sparkles" href="/ai/choosing-a-model">Pick a model and thinking level.</Card>
   <Card title="Documents" icon="folder-open" href="/core-workflows/documents">Review the underlying records.</Card>
   <Card title="Client record" icon="user" href="/veteran-records/create-a-veteran">Return to the Client record.</Card>
+  <Card title="External API" icon="key" href="/administration/external-api">Connect an outside AI assistant.</Card>
 </CardGroup>
